@@ -1,0 +1,89 @@
+spring:
+    application:
+        name: api-gateway
+    cloud:
+        config:
+            uri: http://localhost:8888
+            fail-fast: true
+        gateway:
+            discovery:
+                locator:
+                    enabled: true
+                    lower-case-service-id: true
+            routes:
+                - id: user-service-route
+                  uri: lb://user-service
+                  predicates:
+                      - Path=/users/**
+                  filters:
+                      - StripPrefix=0
+                      - name: CircuitBreaker
+                        args:
+                            name: user-service-circuit-breaker
+                            fallbackUri: forward:/fallback/user
+                - id: hr-service-route
+                  uri: lb://hr-service
+                  predicates:
+                      - Path=/employees/**
+                  filters:
+                      - StripPrefix=0
+                      - name: CircuitBreaker
+                        args:
+                            name: hr-service-circuit-breaker
+                            fallbackUri: forward:/fallback/hr
+                - id: authorization-service-route
+                  uri: lb://authorization-service
+                  predicates:
+                      - Path=/auth/**
+                  filters:
+                      - StripPrefix=0
+            globalcors:
+                cors-configurations:
+                    "[/**]":
+                        allowedOrigins: "*"
+                        allowedMethods: "*"
+                        allowedHeaders: "*"
+    rabbitmq:
+        host: localhost
+        port: 5672
+        username: guest
+        password: guest
+
+server:
+    port: 8080
+
+eureka:
+    client:
+        service-url:
+            defaultZone: http://localhost:8761/eureka
+    instance:
+        prefer-ip-address: true
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: "*"
+    endpoint:
+        health:
+            show-details: always
+        bus-refresh:
+            enabled: true
+
+# JWT 설정
+jwt:
+    secret: your-secret-key-here-make-it-long-and-secure
+    expiration: 86400000 # 24시간
+
+# Circuit Breaker 설정
+resilience4j:
+    circuitbreaker:
+        instances:
+            user-service-circuit-breaker:
+                sliding-window-size: 10
+                failure-rate-threshold: 50
+                wait-duration-in-open-state: 5000
+            hr-service-circuit-breaker:
+                sliding-window-size: 10
+                failure-rate-threshold: 50
+                wait-duration-in-open-state: 5000

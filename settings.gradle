@@ -1,0 +1,25 @@
+rootProject.name = 'management'
+
+include 'hr-service'
+project(':hr-service').projectDir = new File(settingsDir, 'hr-service')
+
+include 'user-service'
+project(':user-service').projectDir = new File(settingsDir, 'user-service')
+
+include 'management-service'
+project(':management-service').projectDir = new File(settingsDir, 'management-service')
+
+include 'eureka-server'
+project(':eureka-server').projectDir = new File(settingsDir, 'eureka-server')
+
+include 'config-server'
+project(':config-server').projectDir = new File(settingsDir, 'config-server')
+
+include 'domain'
+project(':domain').projectDir = new File(settingsDir, 'lib/domain')
+
+include 'api-gateway'
+project(':api-gateway').projectDir = new File(settingsDir, 'api-gateway')
+
+include 'authorization-service'
+project(':authorization-service').projectDir = new File(settingsDir, 'authorization-service')

@@ -1,0 +1,34 @@
+server:
+    port: 8888
+
+spring:
+    application:
+        name: config-server
+    cloud:
+        config:
+            server:
+                git:
+                    uri: https://github.com/ddengdduri/management-msa
+                    default-label: main
+                    search-paths: config
+                    clone-on-start: true
+                    timeout: 10
+                    webhook:
+                        enabled: true
+                        secret: your-webhook-secret
+    rabbitmq:
+        host: localhost
+        port: 5672
+        username: guest
+        password: guest
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: "*"
+    endpoint:
+        health:
+            show-details: always
+        bus-refresh:
+            enabled: true

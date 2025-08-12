@@ -1,0 +1,8 @@
+rootProject.name = 'management'
+
+include 'hr-service'
+include 'user-service'
+include 'management-service'
+
+include 'domain'
+project(':domain').projectDir = new File(settingsDir, 'lib/domain')
